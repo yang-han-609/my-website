@@ -1,0 +1,364 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人中心 - 计算机学习平台</title>
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.css">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="index.html">
+                <i class="bi bi-mortarboard-fill"></i>
+                计算机学习平台
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbar_toggle" aria-controls="navbar_toggle" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbar_toggle">
+                <ul class="navbar-nav me-2">
+                    <li class="nav-item"><a class="nav-link" href="index.html">
+                        <i class="bi bi-house-fill"></i> 首页
+                    </a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">
+                        <i class="bi bi-collection-fill"></i> 课程图库
+                    </a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">
+                        <i class="bi bi-file-earmark-text-fill"></i> 学习文章
+                    </a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">
+                        <i class="bi bi-info-circle-fill"></i> 技术介绍
+                    </a></li>
+                    <li class="nav-item"><a class="nav-link active" href="profile.html">
+                        <i class="bi bi-person-fill"></i> 个人中心
+                    </a></li>
+                </ul>
+                <div id="navbar_user" class="ms-auto"></div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">首页</a></li>
+                <li class="breadcrumb-item active" aria-current="page">个人中心</li>
+            </ol>
+        </nav>
+    </div>
+
+    <div class="container mb-5">
+        <div class="row g-4">
+
+            <div class="col-12 col-md-3">
+                <div class="list-group shadow-sm" id="profile_tabs">
+                    <a href="#" data-tab="info"
+                       class="list-group-item list-group-item-action active" aria-current="true">
+                        <i class="bi bi-person-circle me-2"></i>个人信息
+                    </a>
+                    <a href="#" data-tab="courses"
+                       class="list-group-item list-group-item-action">
+                        <i class="bi bi-collection-play me-2"></i>我的课程
+                    </a>
+                    <a href="#" data-tab="articles"
+                       class="list-group-item list-group-item-action">
+                        <i class="bi bi-journal-text me-2"></i>收藏文章
+                    </a>
+                    <a href="#" data-tab="settings"
+                       class="list-group-item list-group-item-action">
+                        <i class="bi bi-gear me-2"></i>账号设置
+                    </a>
+                    <a href="#" onclick="logout(); return false;"
+                       class="list-group-item list-group-item-action text-danger">
+                        <i class="bi bi-box-arrow-right me-2"></i>退出登录
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-9">
+
+                <div class="profile-panel" data-panel="info">
+                    <div class="card shadow-sm">
+                        <div class="card-body p-4">
+                            <h4 class="text-primary mb-4">
+                                <i class="bi bi-person-circle"></i> 个人信息
+                            </h4>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item px-0">
+                                    <div class="row">
+                                        <div class="col-5 col-md-3 text-muted">用户名</div>
+                                        <div class="col-7 col-md-9" id="info_username">未登录</div>
+                                    </div>
+                                </li>
+                                <li class="list-group-item px-0">
+                                    <div class="row">
+                                        <div class="col-5 col-md-3 text-muted">注册时间</div>
+                                        <div class="col-7 col-md-9" id="info_register">--</div>
+                                    </div>
+                                </li>
+                                <li class="list-group-item px-0">
+                                    <div class="row">
+                                        <div class="col-5 col-md-3 text-muted">账号类型</div>
+                                        <div class="col-7 col-md-9">普通用户</div>
+                                    </div>
+                                </li>
+                                <li class="list-group-item px-0">
+                                    <div class="row">
+                                        <div class="col-5 col-md-3 text-muted">登录状态</div>
+                                        <div class="col-7 col-md-9">
+                                            <span class="badge bg-success">
+                                                <i class="bi bi-check-circle"></i> 已登录
+                                            </span>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                            <div class="alert alert-info mt-4 mb-0 small" role="alert">
+                                <i class="bi bi-info-circle"></i>
+                                用户信息存储于浏览器本地（localStorage），清除浏览器数据将同时清除账号信息。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-panel d-none" data-panel="courses">
+                    <div class="card shadow-sm">
+                        <div class="card-body p-4">
+                            <h4 class="text-primary mb-4">
+                                <i class="bi bi-collection-play"></i> 我的课程
+                            </h4>
+                            <div class="row g-3">
+                                <div class="col-12 col-sm-6 col-md-4">
+                                    <div class="card border">
+                                        <div class="card-body">
+                                            <h6 class="text-primary"><i class="bi bi-book"></i> HTML5 网页设计</h6>
+                                            <div class="d-flex align-items-center gap-2 mt-2">
+                                                <input type="range" class="form-range flex-grow-1" min="0" max="100" value="0" id="progress_html5" oninput="updateProgress('html5', this.value)">
+                                                <span class="badge bg-primary" id="progress_label_html5">0%</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6 col-md-4">
+                                    <div class="card border">
+                                        <div class="card-body">
+                                            <h6 class="text-primary"><i class="bi bi-book"></i> JavaScript 编程</h6>
+                                            <div class="d-flex align-items-center gap-2 mt-2">
+                                                <input type="range" class="form-range flex-grow-1" min="0" max="100" value="0" id="progress_js" oninput="updateProgress('js', this.value)">
+                                                <span class="badge bg-success" id="progress_label_js">0%</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6 col-md-4">
+                                    <div class="card border">
+                                        <div class="card-body">
+                                            <h6 class="text-primary"><i class="bi bi-book"></i> Python 程序设计</h6>
+                                            <div class="d-flex align-items-center gap-2 mt-2">
+                                                <input type="range" class="form-range flex-grow-1" min="0" max="100" value="0" id="progress_python" oninput="updateProgress('python', this.value)">
+                                                <span class="badge bg-warning text-dark" id="progress_label_python">0%</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-panel d-none" data-panel="articles">
+                    <div class="card shadow-sm">
+                        <div class="card-body p-4">
+                            <h4 class="text-primary mb-4">
+                                <i class="bi bi-journal-text"></i> 收藏文章
+                                <span class="badge bg-danger ms-2" id="fav_count">0</span>
+                            </h4>
+                            <div class="list-group list-group-flush" id="fav_list">
+                                <!-- 动态渲染收藏文章列表 -->
+                            </div>
+                            <div class="text-center text-muted mt-3" id="fav_empty" style="display:none;">
+                                <i class="bi bi-heart" style="font-size:2rem;opacity:0.3;"></i>
+                                <p class="mt-2 small">暂无收藏文章，去文章页面点击收藏按钮吧</p>
+                                <a href="blog.html" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-journal-text"></i> 浏览文章
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-panel d-none" data-panel="settings">
+                    <div class="card shadow-sm">
+                        <div class="card-body p-4">
+                            <h4 class="text-primary mb-4">
+                                <i class="bi bi-gear"></i> 账号设置
+                            </h4>
+                            <form novalidate>
+                                <div class="mb-3">
+                                    <label class="form-label text-muted small">用户名（不可修改）</label>
+                                    <input type="text" class="form-control" id="set_username" readonly>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label text-muted small">新密码（留空表示不修改）</label>
+                                    <input type="password" class="form-control" placeholder="至少 6 位">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label text-muted small">确认新密码</label>
+                                    <input type="password" class="form-control" placeholder="再次输入">
+                                </div>
+                                <button type="button" class="btn btn-primary"
+                                        onclick="alert('演示环境，密码修改功能暂未开放')">
+                                    <i class="bi bi-save"></i> 保存修改
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    
+    <footer class="bg-white border-top mt-5">
+        <div class="container py-5">
+            <div class="row">
+                <div class="col-12 col-md-4 mb-4 mb-md-0">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-mortarboard-fill text-primary" style="font-size:2rem"></i>
+                        <div class="ms-2">
+                            <h5 class="fw-bold mb-0">计算机学习平台</h5>
+                            <small class="text-muted">专注技术学习</small>
+                        </div>
+                    </div>
+                    <p class="text-muted small">汇集前端、后端、数据库等核心课程，助力系统化编程学习。</p>
+                </div>
+                <div class="col-6 col-md-4 mb-4 mb-md-0">
+                    <h6 class="fw-bold text-primary mb-3">快速链接</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-muted text-decoration-none small"><i class="bi bi-house me-1"></i>首页</a></li>
+                        <li><a href="gallery.html" class="text-muted text-decoration-none small"><i class="bi bi-collection me-1"></i>课程图库</a></li>
+                        <li><a href="blog.html" class="text-muted text-decoration-none small"><i class="bi bi-file-earmark-text me-1"></i>学习文章</a></li>
+                        <li><a href="about.html" class="text-muted text-decoration-none small"><i class="bi bi-info-circle me-1"></i>技术介绍</a></li>
+                        <li><a href="profile.html" class="text-muted text-decoration-none small"><i class="bi bi-person me-1"></i>个人中心</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-4">
+                    <h6 class="fw-bold text-primary mb-3">技术栈</h6>
+                    <ul class="list-unstyled">
+                        <li class="text-muted small"><i class="bi bi-bootstrap text-primary me-2"></i>Bootstrap 5</li>
+                        <li class="text-muted small"><i class="bi bi-file-code text-info me-2"></i>原生 JavaScript</li>
+                        <li class="text-muted small"><i class="bi bi-database text-success me-2"></i>localStorage</li>
+                        <li class="text-muted small"><i class="bi bi-display text-warning me-2"></i>响应式设计</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="row mt-4 pt-4 border-top">
+                <div class="col-12 text-center text-muted small">
+                    <p class="mb-0"><i class="bi bi-copyright"></i> 2026 计算机学习平台</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="bootstrap/js/bootstrap.bundle.js"></script>
+    <script src="js/index.js"></script>
+    <script>
+        // ========== Tab 切换 ==========
+        document.querySelectorAll('#profile_tabs a').forEach(function (link) {
+            link.addEventListener('click', function (e) {
+                var tab = this.dataset.tab;
+                if (!tab) return;
+                e.preventDefault();
+                document.querySelectorAll('#profile_tabs a').forEach(function (a) {
+                    a.classList.remove('active');
+                });
+                this.classList.add('active');
+                document.querySelectorAll('.profile-panel').forEach(function (panel) {
+                    if (panel.dataset.panel === tab) {
+                        panel.classList.remove('d-none');
+                    } else {
+                        panel.classList.add('d-none');
+                    }
+                });
+                // 切换到收藏面板时刷新列表
+                if (tab === 'articles') renderFavorites();
+            });
+        });
+
+        // ========== 课程进度条：从 localStorage 读取并初始化 ==========
+        function initProgress() {
+            var courses = ['html5', 'js', 'python'];
+            courses.forEach(function (key) {
+                var val = getCourseProgressValue(key);
+                var slider = document.getElementById('progress_' + key);
+                var label = document.getElementById('progress_label_' + key);
+                if (slider && label) {
+                    slider.value = val;
+                    label.textContent = val + '%';
+                }
+            });
+        }
+
+        function updateProgress(key, value) {
+            setCourseProgress(key, parseInt(value));
+            document.getElementById('progress_label_' + key).textContent = value + '%';
+        }
+
+        // ========== 收藏文章：动态渲染 ==========
+        function renderFavorites() {
+            var list = getFavorites();
+            var favList = document.getElementById('fav_list');
+            var favEmpty = document.getElementById('fav_empty');
+            var favCount = document.getElementById('fav_count');
+
+            favCount.textContent = list.length;
+
+            if (list.length === 0) {
+                favList.style.display = 'none';
+                favEmpty.style.display = 'block';
+                return;
+            }
+
+            favList.style.display = 'block';
+            favEmpty.style.display = 'none';
+
+            var html = '';
+            list.forEach(function (item) {
+                html += '<div class="list-group-item list-group-item-action">' +
+                    '<div class="d-flex justify-content-between align-items-center">' +
+                        '<div class="flex-grow-1">' +
+                            '<a href="article.html?id=' + item.id + '" class="text-decoration-none">' +
+                                '<h6 class="mb-1 text-primary">' + item.title + '</h6>' +
+                                '<small class="text-muted">' + item.category + ' · ' + item.date + '</small>' +
+                            '</a>' +
+                        '</div>' +
+                        '<button class="btn btn-sm btn-outline-danger ms-2" onclick="removeFavorite(\'' + item.id + '\')">' +
+                            '<i class="bi bi-heart-fill"></i> 取消收藏' +
+                        '</button>' +
+                    '</div>' +
+                '</div>';
+            });
+            favList.innerHTML = html;
+        }
+
+        function removeFavorite(articleId) {
+            toggleFavorite(articleId);
+            renderFavorites();
+        }
+
+        // ========== 初始化 ==========
+        initProgress();
+        renderFavorites();
+    </script>
+</body>
+
+</html>

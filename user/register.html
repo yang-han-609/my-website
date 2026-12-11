@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户注册 - 计算机学习平台</title>
+    <link rel="stylesheet" href="../bootstrap/css/bootstrap.css">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../css/index.css">
+    <link rel="stylesheet" href="css/login.css">
+</head>
+
+<body class="bg-light">
+    <div class="min-vh-100 d-flex align-items-center py-4">
+        <div class="container">
+            <div class="row justify-content-center align-items-center g-0 shadow rounded-4 overflow-hidden">
+                <div class="col-md-6 hero-panel">
+                    <div class="p-5">
+                        <h2 class="text-white mb-3">
+                            <i class="bi bi-mortarboard-fill"></i>
+                            加入学习社区
+                        </h2>
+                        <p class="text-white-50 mb-4">
+                            创建账号即可浏览全站课程与文章，支持多设备同步使用。
+                            我们使用本地存储，不收集任何个人数据。
+                        </p>
+                        <ul class="list-unstyled text-white-50 small">
+                            <li class="mb-2"><i class="bi bi-person-plus-fill me-2 text-white"></i>3~16 字符用户名</li>
+                            <li class="mb-2"><i class="bi bi-key-fill me-2 text-white"></i>至少 6 位密码</li>
+                            <li class="mb-2"><i class="bi bi-shield-lock-fill me-2 text-white"></i>本地存储，隐私安全</li>
+                            <li><i class="bi bi-lightbulb-fill me-2 text-white"></i>支持明暗主题切换</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 bg-white">
+                    <div class="p-5">
+                        <h3 class="mb-4 text-center text-primary">用户注册</h3>
+                        <form id="register_form" novalidate>
+                            <div class="mb-3">
+                                <label for="username" class="form-label">用户名</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+                                    <input type="text" id="username" class="form-control" placeholder="3~16 个字符">
+                                </div>
+                                <div id="alert_username" class="text-danger small mt-1" style="display:none;">用户名需 3~16 个字符，或已被注册</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="password" class="form-label">密码</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                                    <input type="password" id="password" class="form-control" placeholder="至少 6 位字符">
+                                </div>
+                                <div id="alert_password" class="text-danger small mt-1" style="display:none;">密码至少 6 位字符</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="confirm_password" class="form-label">确认密码</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-shield-lock-fill"></i></span>
+                                    <input type="password" id="confirm_password" class="form-control" placeholder="再次输入密码">
+                                </div>
+                                <div id="alert_confirm" class="text-danger small mt-1" style="display:none;">两次输入的密码不一致</div>
+                            </div>
+                            <div class="d-grid mt-2">
+                                <button type="button" id="register_btn" class="btn btn-primary py-2">
+                                    <i class="bi bi-person-plus-fill"></i> 注册
+                                </button>
+                            </div>
+                            <div class="text-center mt-3 small">
+                                <span class="text-muted">已有账号？</span>
+                                <a href="login.html" class="text-decoration-none">立即登录</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../bootstrap/js/bootstrap.bundle.js"></script>
+    <script src="js/login.js"></script>
+    <script>
+        if (typeof initRegister === 'function') initRegister();
+    </script>
+</body>
+
+</html>

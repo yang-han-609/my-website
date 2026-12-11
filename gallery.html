@@ -1,0 +1,427 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>课程图库 - 计算机学习平台</title>
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.css">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="index.html">
+                <i class="bi bi-mortarboard-fill"></i>
+                计算机学习平台
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbar_toggle" aria-controls="navbar_toggle" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbar_toggle">
+                <ul class="navbar-nav me-2">
+                    <li class="nav-item"><a class="nav-link" href="index.html">
+                        <i class="bi bi-house-fill"></i> 首页
+                    </a></li>
+                    <li class="nav-item"><a class="nav-link active" href="gallery.html">
+                        <i class="bi bi-collection-fill"></i> 课程图库
+                    </a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">
+                        <i class="bi bi-file-earmark-text-fill"></i> 学习文章
+                    </a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">
+                        <i class="bi bi-info-circle-fill"></i> 技术介绍
+                    </a></li>
+                    <li class="nav-item"><a class="nav-link" href="profile.html">
+                        <i class="bi bi-person-fill"></i> 个人中心
+                    </a></li>
+                </ul>
+                <div id="navbar_user" class="ms-auto"></div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="index.html">首页</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">课程图库</li>
+                    </ol>
+                </nav>
+                <h2 class="mb-2 text-primary">
+                    <i class="bi bi-collection-play"></i> 课程图库
+                </h2>
+                <p class="text-muted mb-4">共 <span id="course_count">8</span> 门课程，覆盖前端、后端、数据库、网络、图像处理等方向</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mb-4">
+        <div class="card shadow-sm border-primary">
+            <div class="card-body">
+                <div class="row align-items-center g-3">
+                    <div class="col-12 col-md-6">
+                        <label for="upload_title" class="form-label small text-muted">新增课程名称</label>
+                        <input type="text" id="upload_title" class="form-control" placeholder="例如：Vue3 组件化开发">
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label for="upload_category" class="form-label small text-muted">分类</label>
+                        <select id="upload_category" class="form-select">
+                            <option>前端开发</option>
+                            <option>后端开发</option>
+                            <option>数据库</option>
+                            <option>计算机基础</option>
+                            <option>图像处理</option>
+                            <option>其他</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-2 text-center">
+                        <label class="form-label small text-muted">&nbsp;</label>
+                        <label class="btn btn-outline-primary w-100 d-block mb-2" for="upload_file">
+                            <i class="bi bi-cloud-upload-fill"></i> 选择本地图片
+                        </label>
+                        <input type="file" id="upload_file" accept="image/*" class="d-none">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mb-5">
+        <div class="row g-4" id="course_grid">
+
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <div class="card h-100 shadow-sm course-card"
+                     data-title="HTML5 网页设计" data-category="前端开发"
+                     data-image="img/html5.jpg"
+                     data-desc="本课程从 HTML 基础语法讲起，逐步深入 HTML5 的新特性，包括语义化标签、表单增强、多媒体元素、Canvas、地理定位、Web 存储等。通过大量实战案例，帮助你快速掌握构建现代化网页所需的核心技能。"
+                     style="cursor:pointer;">
+                    <img src="img/html5.jpg" class="card-img-top" alt="HTML5">
+                    <div class="card-body">
+                        <h5 class="card-title">HTML5 网页设计</h5>
+                        <span class="badge bg-primary">前端开发</span>
+                        <p class="card-text mt-2 text-muted small">语义化标签、表单、多媒体、Canvas</p>
+                        <div class="rating text-warning">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-half"></i>
+                            <small class="text-muted ms-1">4.5</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <div class="card h-100 shadow-sm course-card"
+                     data-title="CSS3 网页样式" data-category="前端开发"
+                     data-image="img/css3.jpg"
+                     data-desc="CSS3 课程全面讲解现代网页布局与美化技巧，包含选择器、盒模型、Flexbox、Grid 网格布局、动画、过渡、变换、响应式设计等内容。学完后你能独立完成任意视觉稿的还原工作。"
+                     style="cursor:pointer;">
+                    <img src="img/css3.jpg" class="card-img-top" alt="CSS3">
+                    <div class="card-body">
+                        <h5 class="card-title">CSS3 网页样式</h5>
+                        <span class="badge bg-primary">前端开发</span>
+                        <p class="card-text mt-2 text-muted small">Flexbox、Grid、动画、响应式设计</p>
+                        <div class="rating text-warning">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <small class="text-muted ms-1">5.0</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <div class="card h-100 shadow-sm course-card"
+                     data-title="JavaScript 编程" data-category="前端开发"
+                     data-image="img/javascript.jpg"
+                     data-desc="原生 JavaScript 精讲，包含变量、数据类型、函数、对象、数组、DOM 操作、事件处理、AJAX、ES6+ 新特性（箭头函数、解构、Promise、async/await、模块）等核心内容，配有大量实战练习。"
+                     style="cursor:pointer;">
+                    <img src="img/javascript.jpg" class="card-img-top" alt="JavaScript">
+                    <div class="card-body">
+                        <h5 class="card-title">JavaScript 编程</h5>
+                        <span class="badge bg-primary">前端开发</span>
+                        <p class="card-text mt-2 text-muted small">DOM、事件、Promise、ES6+</p>
+                        <div class="rating text-warning">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-half"></i>
+                            <small class="text-muted ms-1">4.5</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <div class="card h-100 shadow-sm course-card"
+                     data-title="Python 程序设计" data-category="后端开发"
+                     data-image="img/python.jpg"
+                     data-desc="Python 入门到精通：基础语法、列表、字典、函数、面向对象、文件操作、异常处理、常用标准库与第三方库（NumPy、Pandas、Requests）。适合零基础，也适合希望进入数据科学、Web 开发领域的同学。"
+                     style="cursor:pointer;">
+                    <img src="img/python.jpg" class="card-img-top" alt="Python">
+                    <div class="card-body">
+                        <h5 class="card-title">Python 程序设计</h5>
+                        <span class="badge bg-success">后端开发</span>
+                        <p class="card-text mt-2 text-muted small">语法、数据科学、爬虫、Web 开发</p>
+                        <div class="rating text-warning">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <small class="text-muted ms-1">5.0</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <div class="card h-100 shadow-sm course-card"
+                     data-title="Java 程序设计" data-category="后端开发"
+                     data-image="img/java.jpg"
+                     data-desc="Java 编程精讲：从 JDK 安装、基础语法、面向对象、集合框架、多线程、IO、异常处理，到 Java 8+ 的 Lambda、Stream API。同时讲解 Maven 项目管理与 Spring 框架入门，为企业级开发打基础。"
+                     style="cursor:pointer;">
+                    <img src="img/java.jpg" class="card-img-top" alt="Java">
+                    <div class="card-body">
+                        <h5 class="card-title">Java 程序设计</h5>
+                        <span class="badge bg-success">后端开发</span>
+                        <p class="card-text mt-2 text-muted small">面向对象、多线程、集合、Spring</p>
+                        <div class="rating text-warning">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                            <small class="text-muted ms-1">4.0</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <div class="card h-100 shadow-sm course-card"
+                     data-title="数据库原理与 MySQL" data-category="数据库"
+                     data-image="img/database.jpg"
+                     data-desc="系统讲解关系型数据库理论基础（关系模型、范式）与 MySQL 实战：SQL 查询（DQL）、数据操作（DML）、数据定义（DDL）、事务、索引、视图、存储过程、函数、触发器，以及数据库设计与优化方法。"
+                     style="cursor:pointer;">
+                    <img src="img/database.jpg" class="card-img-top" alt="数据库">
+                    <div class="card-body">
+                        <h5 class="card-title">数据库原理</h5>
+                        <span class="badge bg-warning text-dark">数据库</span>
+                        <p class="card-text mt-2 text-muted small">SQL、MySQL、事务、索引、范式</p>
+                        <div class="rating text-warning">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-half"></i>
+                            <small class="text-muted ms-1">4.5</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <div class="card h-100 shadow-sm course-card"
+                     data-title="计算机网络" data-category="计算机基础"
+                     data-image="img/network.jpg"
+                     data-desc="计算机网络从原理到实战：OSI 七层模型、TCP/IP 协议簇、HTTP/HTTPS、DNS、路由、交换机、IPv4/IPv6、网络安全基础。配合 Wireshark 抓包实验，帮助你真正理解网络通信的全过程。"
+                     style="cursor:pointer;">
+                    <img src="img/network.jpg" class="card-img-top" alt="计算机网络">
+                    <div class="card-body">
+                        <h5 class="card-title">计算机网络</h5>
+                        <span class="badge bg-info text-white">计算机基础</span>
+                        <p class="card-text mt-2 text-muted small">TCP/IP、HTTP、路由、DNS、抓包</p>
+                        <div class="rating text-warning">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                            <small class="text-muted ms-1">4.0</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <div class="card h-100 shadow-sm course-card"
+                     data-title="Photoshop 图像处理" data-category="图像处理"
+                     data-image="img/photoshop.jpg"
+                     data-desc="Photoshop 入门与进阶：选区、图层、蒙版、通道、滤镜、调色、图像合成、批处理、切片导出。适合 UI/UX 设计、网页切图、平面设计方向的同学学习，也为前端开发人员补充视觉技能。"
+                     style="cursor:pointer;">
+                    <img src="img/photoshop.jpg" class="card-img-top" alt="Photoshop">
+                    <div class="card-body">
+                        <h5 class="card-title">Photoshop 图像处理</h5>
+                        <span class="badge bg-secondary">图像处理</span>
+                        <p class="card-text mt-2 text-muted small">图层、蒙版、调色、滤镜、切片</p>
+                        <div class="rating text-warning">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-half"></i>
+                            <small class="text-muted ms-1">4.5</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="modal fade" id="course_modal" tabindex="-1" aria-labelledby="course_modal_label"
+         aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="course_modal_label">课程详情</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img id="modal_image" src="" class="img-fluid rounded mb-3 w-100"
+                         style="max-height:400px; object-fit:cover;" alt="课程大图">
+                    <h4 id="modal_title" class="mb-2"></h4>
+                    <span id="modal_category" class="badge"></span>
+                    <p id="modal_desc" class="mt-3 text-muted"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">
+                        <i class="bi bi-check"></i> 确定
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <footer class="bg-white border-top mt-5">
+        <div class="container py-5">
+            <div class="row">
+                <div class="col-12 col-md-4 mb-4 mb-md-0">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-mortarboard-fill text-primary" style="font-size:2rem"></i>
+                        <div class="ms-2">
+                            <h5 class="fw-bold mb-0">计算机学习平台</h5>
+                            <small class="text-muted">专注技术学习</small>
+                        </div>
+                    </div>
+                    <p class="text-muted small">汇集前端、后端、数据库等核心课程，助力系统化编程学习。</p>
+                </div>
+                <div class="col-6 col-md-4 mb-4 mb-md-0">
+                    <h6 class="fw-bold text-primary mb-3">快速链接</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-muted text-decoration-none small"><i class="bi bi-house me-1"></i>首页</a></li>
+                        <li><a href="gallery.html" class="text-muted text-decoration-none small"><i class="bi bi-collection me-1"></i>课程图库</a></li>
+                        <li><a href="blog.html" class="text-muted text-decoration-none small"><i class="bi bi-file-earmark-text me-1"></i>学习文章</a></li>
+                        <li><a href="about.html" class="text-muted text-decoration-none small"><i class="bi bi-info-circle me-1"></i>技术介绍</a></li>
+                        <li><a href="profile.html" class="text-muted text-decoration-none small"><i class="bi bi-person me-1"></i>个人中心</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-4">
+                    <h6 class="fw-bold text-primary mb-3">技术栈</h6>
+                    <ul class="list-unstyled">
+                        <li class="text-muted small"><i class="bi bi-bootstrap text-primary me-2"></i>Bootstrap 5</li>
+                        <li class="text-muted small"><i class="bi bi-file-code text-info me-2"></i>原生 JavaScript</li>
+                        <li class="text-muted small"><i class="bi bi-database text-success me-2"></i>localStorage</li>
+                        <li class="text-muted small"><i class="bi bi-display text-warning me-2"></i>响应式设计</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="row mt-4 pt-4 border-top">
+                <div class="col-12 text-center text-muted small">
+                    <p class="mb-0"><i class="bi bi-copyright"></i> 2026 计算机学习平台</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="bootstrap/js/bootstrap.bundle.js"></script>
+    <script src="js/index.js"></script>
+    <script>
+        const courseGrid = document.getElementById('course_grid');
+        const courseCountEl = document.getElementById('course_count');
+        const uploadFile = document.getElementById('upload_file');
+        const uploadTitle = document.getElementById('upload_title');
+        const uploadCategory = document.getElementById('upload_category');
+        const modal = new bootstrap.Modal(document.getElementById('course_modal'));
+
+        function bindCardClick(card) {
+            card.addEventListener('click', function () {
+                document.getElementById('modal_image').src = card.dataset.image;
+                document.getElementById('modal_title').textContent = card.dataset.title;
+                const badge = document.getElementById('modal_category');
+                badge.textContent = card.dataset.category;
+                badge.className = 'badge ' + card.querySelector('.badge').className;
+                document.getElementById('modal_desc').textContent = card.dataset.desc;
+                modal.show();
+            });
+        }
+        document.querySelectorAll('.course-card').forEach(bindCardClick);
+
+        uploadFile.addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (event) {
+                const dataURL = event.target.result;
+                const title = uploadTitle.value.trim() || file.name.replace(/\.[^/.]+$/, '');
+                const category = uploadCategory.value;
+                const col = document.createElement('div');
+                col.className = 'col-12 col-sm-6 col-md-4 col-lg-3';
+                col.innerHTML =
+                    '<div class="card h-100 shadow-sm course-card"' +
+                        'data-title="' + title + '" data-category="' + category + '"' +
+                        'data-image="' + dataURL + '"' +
+                        'data-desc="用户自行上传的课程图片，分类：' + category + '"' +
+                        'style="cursor:pointer;">' +
+                        '<img src="' + dataURL + '" class="card-img-top" alt="' + title + '">' +
+                        '<div class="card-body">' +
+                            '<h5 class="card-title">' + title + '</h5>' +
+                            '<span class="badge bg-primary">' + category + '</span>' +
+                            '<p class="card-text mt-2 text-muted small">用户上传的本地图片</p>' +
+                            '<div class="rating text-warning">' +
+                                '<i class="bi bi-star-fill"></i>' +
+                                '<i class="bi bi-star-fill"></i>' +
+                                '<i class="bi bi-star-fill"></i>' +
+                                '<i class="bi bi-star-fill"></i>' +
+                                '<i class="bi bi-star-half"></i>' +
+                                '<small class="text-muted ms-1">4.5</small>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>';
+                courseGrid.prepend(col);
+                bindCardClick(col.querySelector('.course-card'));
+                const total = document.querySelectorAll('.course-card').length;
+                courseCountEl.textContent = total;
+                uploadTitle.value = '';
+                uploadFile.value = '';
+                col.style.opacity = '0';
+                col.style.transform = 'translateY(20px)';
+                setTimeout(function () {
+                    col.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                    col.style.opacity = '1';
+                    col.style.transform = 'translateY(0)';
+                }, 10);
+            };
+            reader.readAsDataURL(file);
+        });
+    </script>
+</body>
+
+</html>

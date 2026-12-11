@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>首页 - 计算机学习平台</title>
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.css">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="index.html">
+                <i class="bi bi-mortarboard-fill"></i>
+                计算机学习平台
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbar_toggle" aria-controls="navbar_toggle" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbar_toggle">
+                <ul class="navbar-nav me-2">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">
+                        <i class="bi bi-house-fill"></i> 首页
+                    </a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">
+                        <i class="bi bi-collection-fill"></i> 课程图库
+                    </a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">
+                        <i class="bi bi-file-earmark-text-fill"></i> 学习文章
+                    </a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">
+                        <i class="bi bi-info-circle-fill"></i> 技术介绍
+                    </a></li>
+                    <li class="nav-item"><a class="nav-link" href="profile.html">
+                        <i class="bi bi-person-fill"></i> 个人中心
+                    </a></li>
+                </ul>
+                <div id="navbar_user" class="ms-auto"></div>
+            </div>
+        </div>
+    </nav>
+
+    <div id="banner_carousel" class="carousel slide container mt-4" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#banner_carousel" data-bs-slide-to="0"
+                class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#banner_carousel" data-bs-slide-to="1"
+                aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#banner_carousel" data-bs-slide-to="2"
+                aria-label="Slide 3"></button>
+        </div>
+        <div class="carousel-inner rounded-4 overflow-hidden">
+            <div class="carousel-item active">
+                <img src="img/banner-web.jpg" class="d-block w-100" alt="Web开发">
+                <div class="carousel-caption d-none d-md-block banner-caption">
+                    <h5><i class="bi bi-code-slash"></i> 前端开发之旅</h5>
+                    <p class="mb-0">HTML5 + CSS3 + JavaScript，从入门到精通</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="img/banner-python.jpg" class="d-block w-100" alt="Python">
+                <div class="carousel-caption d-none d-md-block banner-caption">
+                    <h5><i class="bi bi-lightbulb-fill"></i> Python 编程世界</h5>
+                    <p class="mb-0">数据分析、人工智能、自动化脚本，一次搞定</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="img/banner-career.jpg" class="d-block w-100" alt="就业">
+                <div class="carousel-caption d-none d-md-block banner-caption">
+                    <h5><i class="bi bi-trophy-fill"></i> 职业成长方向</h5>
+                    <p class="mb-0">找到属于自己的技术成长路径</p>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#banner_carousel"
+            data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">上一张</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#banner_carousel"
+            data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">下一张</span>
+        </button>
+    </div>
+
+    <div class="container mt-3 text-center">
+        <button class="btn btn-outline-secondary btn-sm" onclick="toggleTheme()">
+            <i class="bi bi-palette"></i> 切换主题
+        </button>
+    </div>
+
+    <div class="container my-5">
+        <div class="row g-4">
+            <div class="col-12 col-sm-6 col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="display-4 text-primary mb-3"><i class="bi bi-collection-play"></i></div>
+                        <h5 class="card-title">丰富课程</h5>
+                        <p class="card-text text-muted">前端、Python、Java、数据库，8 门核心课程覆盖计算机专业基础。</p>
+                        <a href="gallery.html" class="btn btn-primary">浏览课程</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="display-4 text-success mb-3"><i class="bi bi-journal-text"></i></div>
+                        <h5 class="card-title">学习文章</h5>
+                        <p class="card-text text-muted">精选前端、Python、职业成长相关学习笔记，持续更新中。</p>
+                        <a href="blog.html" class="btn btn-success">查看文章</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="display-4 text-info mb-3"><i class="bi bi-gear-wide-connected"></i></div>
+                        <h5 class="card-title">响应式设计</h5>
+                        <p class="card-text text-muted">基于 Bootstrap5 的响应式布局，手机、平板、桌面都能完美显示。</p>
+                        <a href="about.html" class="btn btn-info text-white">了解技术</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-white border-top mt-5">
+        <div class="container py-5">
+            <div class="row">
+                <div class="col-12 col-md-4 mb-4 mb-md-0">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-mortarboard-fill text-primary" style="font-size:2rem"></i>
+                        <div class="ms-2">
+                            <h5 class="fw-bold mb-0">计算机学习平台</h5>
+                            <small class="text-muted">专注技术学习</small>
+                        </div>
+                    </div>
+                    <p class="text-muted small">汇集前端、后端、数据库等核心课程，助力系统化编程学习。</p>
+                </div>
+                <div class="col-6 col-md-4 mb-4 mb-md-0">
+                    <h6 class="fw-bold text-primary mb-3">快速链接</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-muted text-decoration-none small"><i class="bi bi-house me-1"></i>首页</a></li>
+                        <li><a href="gallery.html" class="text-muted text-decoration-none small"><i class="bi bi-collection me-1"></i>课程图库</a></li>
+                        <li><a href="blog.html" class="text-muted text-decoration-none small"><i class="bi bi-file-earmark-text me-1"></i>学习文章</a></li>
+                        <li><a href="about.html" class="text-muted text-decoration-none small"><i class="bi bi-info-circle me-1"></i>技术介绍</a></li>
+                        <li><a href="profile.html" class="text-muted text-decoration-none small"><i class="bi bi-person me-1"></i>个人中心</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-4">
+                    <h6 class="fw-bold text-primary mb-3">技术栈</h6>
+                    <ul class="list-unstyled">
+                        <li class="text-muted small"><i class="bi bi-bootstrap text-primary me-2"></i>Bootstrap 5</li>
+                        <li class="text-muted small"><i class="bi bi-file-code text-info me-2"></i>原生 JavaScript</li>
+                        <li class="text-muted small"><i class="bi bi-database text-success me-2"></i>localStorage</li>
+                        <li class="text-muted small"><i class="bi bi-display text-warning me-2"></i>响应式设计</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="row mt-4 pt-4 border-top">
+                <div class="col-12 text-center text-muted small">
+                    <p class="mb-0"><i class="bi bi-copyright"></i> 2026 计算机学习平台</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="bootstrap/js/bootstrap.bundle.js"></script>
+    <script src="js/index.js"></script>
+</body>
+
+</html>

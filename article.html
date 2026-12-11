@@ -1,0 +1,271 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文章详情 - 计算机学习平台</title>
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.css">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="index.html">
+                <i class="bi bi-mortarboard-fill"></i>
+                计算机学习平台
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbar_toggle" aria-controls="navbar_toggle" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbar_toggle">
+                <ul class="navbar-nav me-2">
+                    <li class="nav-item"><a class="nav-link" href="index.html">
+                        <i class="bi bi-house-fill"></i> 首页
+                    </a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">
+                        <i class="bi bi-collection-fill"></i> 课程图库
+                    </a></li>
+                    <li class="nav-item"><a class="nav-link active" href="blog.html">
+                        <i class="bi bi-file-earmark-text-fill"></i> 学习文章
+                    </a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">
+                        <i class="bi bi-info-circle-fill"></i> 技术介绍
+                    </a></li>
+                    <li class="nav-item"><a class="nav-link" href="profile.html">
+                        <i class="bi bi-person-fill"></i> 个人中心
+                    </a></li>
+                </ul>
+                <div id="navbar_user" class="ms-auto"></div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">首页</a></li>
+                <li class="breadcrumb-item"><a href="blog.html">学习文章</a></li>
+                <li id="article_breadcrumb" class="breadcrumb-item active" aria-current="page">文章详情</li>
+            </ol>
+        </nav>
+    </div>
+
+    <div class="container mb-5">
+        <div class="row">
+            <div class="col-12 col-lg-8 offset-lg-2">
+                <article class="card shadow-sm">
+                    <img id="article_image" src="img/article-web.jpg"
+                         class="card-img-top" alt="文章配图" style="height:auto; max-height:500px;">
+                    <div class="card-body p-4 p-md-5">
+                        <h1 id="article_title" class="mb-3 text-primary">Web 前端学习指南</h1>
+                        <div class="mb-4 text-muted small d-flex justify-content-between align-items-center">
+                            <div>
+                                <i class="bi bi-calendar3"></i>
+                                <span id="article_date">2026-05-10</span>
+                                <span class="mx-2">|</span>
+                                <span id="article_category" class="badge bg-primary">前端开发</span>
+                            </div>
+                            <button id="fav_btn" class="btn btn-sm" onclick="handleFavClick(event)">
+                                <i class="bi bi-heart"></i> 收藏
+                            </button>
+                        </div>
+                        <div id="article_content">
+                            <h4>一、为什么要学前端</h4>
+                            <p class="text-muted">
+                                Web 前端是互联网产品最直接的呈现层，它决定了用户看到什么、如何交互。
+                                无论你是计算机专业学生，还是希望转行进入互联网的朋友，前端都是一个不错的起点：
+                                它学习门槛较低、反馈即时、就业需求旺盛。
+                            </p>
+                            <h4>二、前端三大基石</h4>
+                            <p class="text-muted">
+                                <b>1. HTML</b>：网页的骨架，定义页面结构。你需要掌握常见标签、表单、语义化标签等。
+                            </p>
+                            <p class="text-muted">
+                                <b>2. CSS</b>：网页的外衣，控制布局与外观。重点学习盒模型、Flexbox、Grid、动画、响应式设计。
+                            </p>
+                            <p class="text-muted">
+                                <b>3. JavaScript</b>：网页的大脑，处理交互与逻辑。从基础语法到 DOM、事件、AJAX、ES6+。
+                            </p>
+                            <h4>三、学习路径建议</h4>
+                            <p class="text-muted">
+                                建议学习顺序：HTML → CSS → JavaScript → 一个框架（Vue / React） → 工程化工具（Webpack / Vite）。
+                                每一步都要配合大量实战，不断写代码才能真正掌握。
+                            </p>
+                            <h4>四、学习资源</h4>
+                            <p class="text-muted">
+                                MDN Web Docs 是前端领域最权威的免费参考文档。配合 W3Schools、freeCodeCamp、LeetCode
+                                进行实践，也可以在本站「课程图库」查看相关课程。
+                            </p>
+                            <h4>五、最后想说</h4>
+                            <p class="text-muted mb-0">
+                                前端领域更新快、内容多，保持好奇心与持续学习的习惯非常重要。
+                                希望你能享受代码带给你的乐趣，一步一步成长为优秀的前端工程师。
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <div class="text-center mt-4">
+                    <a href="blog.html" class="btn btn-outline-primary">
+                        <i class="bi bi-arrow-left"></i> 返回文章列表
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-white border-top mt-5">
+        <div class="container py-5">
+            <div class="row">
+                <div class="col-12 col-md-4 mb-4 mb-md-0">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-mortarboard-fill text-primary" style="font-size:2rem"></i>
+                        <div class="ms-2">
+                            <h5 class="fw-bold mb-0">计算机学习平台</h5>
+                            <small class="text-muted">专注技术学习</small>
+                        </div>
+                    </div>
+                    <p class="text-muted small">汇集前端、后端、数据库等核心课程，助力系统化编程学习。</p>
+                </div>
+                <div class="col-6 col-md-4 mb-4 mb-md-0">
+                    <h6 class="fw-bold text-primary mb-3">快速链接</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-muted text-decoration-none small"><i class="bi bi-house me-1"></i>首页</a></li>
+                        <li><a href="gallery.html" class="text-muted text-decoration-none small"><i class="bi bi-collection me-1"></i>课程图库</a></li>
+                        <li><a href="blog.html" class="text-muted text-decoration-none small"><i class="bi bi-file-earmark-text me-1"></i>学习文章</a></li>
+                        <li><a href="about.html" class="text-muted text-decoration-none small"><i class="bi bi-info-circle me-1"></i>技术介绍</a></li>
+                        <li><a href="profile.html" class="text-muted text-decoration-none small"><i class="bi bi-person me-1"></i>个人中心</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-4">
+                    <h6 class="fw-bold text-primary mb-3">技术栈</h6>
+                    <ul class="list-unstyled">
+                        <li class="text-muted small"><i class="bi bi-bootstrap text-primary me-2"></i>Bootstrap 5</li>
+                        <li class="text-muted small"><i class="bi bi-file-code text-info me-2"></i>原生 JavaScript</li>
+                        <li class="text-muted small"><i class="bi bi-database text-success me-2"></i>localStorage</li>
+                        <li class="text-muted small"><i class="bi bi-display text-warning me-2"></i>响应式设计</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="row mt-4 pt-4 border-top">
+                <div class="col-12 text-center text-muted small">
+                    <p class="mb-0"><i class="bi bi-copyright"></i> 2026 计算机学习平台</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="bootstrap/js/bootstrap.bundle.js"></script>
+    <script src="js/index.js"></script>
+    <script>
+        const articles = {
+            '1': {
+                title: 'Web 前端学习指南',
+                date: '2026-05-10',
+                category: '前端开发',
+                categoryClass: 'bg-primary',
+                image: 'img/article-web.jpg',
+                content: [
+                    { heading: '一、为什么要学前端', text: 'Web 前端是互联网产品最直接的呈现层。它学习门槛较低、反馈即时、就业需求旺盛。' },
+                    { heading: '二、前端三大基石', text: 'HTML 构建骨架，CSS 控制布局外观，JavaScript 处理交互逻辑。三者缺一不可。' },
+                    { heading: '三、学习路径建议', text: '建议学习顺序：HTML → CSS → JavaScript → Vue / React → 工程化工具。每一步都要配合大量实战。' },
+                    { heading: '四、学习资源', text: '推荐 MDN Web Docs、W3Schools、freeCodeCamp、LeetCode 进行学习与练习。' },
+                    { heading: '五、最后想说', text: '前端领域更新快，保持好奇心与持续学习的习惯非常重要。希望你享受代码的乐趣。' }
+                ]
+            },
+            '2': {
+                title: 'JavaScript 入门精讲',
+                date: '2026-05-15',
+                category: '前端开发',
+                categoryClass: 'bg-primary',
+                image: 'img/article-js.jpg',
+                content: [
+                    { heading: '一、变量与数据类型', text: 'JavaScript 的基本数据类型包括：Number、String、Boolean、Null、Undefined、Symbol、BigInt。使用 let / const 声明变量。' },
+                    { heading: '二、函数', text: '函数是一等公民。可以通过 function 声明、函数表达式、箭头函数 () => {} 三种写法定义函数。' },
+                    { heading: '三、对象与数组', text: '对象 {} 用于组织属性与方法，数组 [] 用于存放有序集合。二者是 JavaScript 最常用的数据结构。' },
+                    { heading: '四、DOM 操作', text: '通过 document.getElementById / querySelector 获取元素，然后修改 innerHTML、样式、绑定事件，即可让页面动起来。' },
+                    { heading: '五、异步编程', text: '回调函数、Promise、async/await 是处理异步的三种方式。推荐优先掌握 Promise 与 async/await。' }
+                ]
+            },
+            '3': {
+                title: 'Python 基础语法总结',
+                date: '2026-05-20',
+                category: '后端开发',
+                categoryClass: 'bg-success',
+                image: 'img/article-python.jpg',
+                content: [
+                    { heading: '一、为什么选 Python', text: 'Python 语法接近自然语言，易读易写。它广泛应用于 Web 开发、数据科学、人工智能、自动化脚本等方向。' },
+                    { heading: '二、基本语法', text: 'Python 使用缩进而非花括号表示代码块。注释用 #。变量无需声明类型，解释器会自动推断。' },
+                    { heading: '三、核心数据结构', text: '列表 list、元组 tuple、字典 dict、集合 set 是 Python 最常用的数据结构，必须熟练掌握。' },
+                    { heading: '四、函数与模块', text: '使用 def 定义函数，import 引入模块。Python 的标准库非常丰富，能解决绝大多数日常问题。' },
+                    { heading: '五、学习建议', text: '推荐配合 LeetCode 刷算法题，并用 Python 写一些实用脚本（如批量重命名、自动发邮件）来巩固。' }
+                ]
+            },
+            '4': {
+                title: '计算机专业就业方向',
+                date: '2026-05-25',
+                category: '职业成长',
+                categoryClass: 'bg-warning text-dark',
+                image: 'img/article-career.jpg',
+                content: [
+                    { heading: '一、前端工程师', text: '负责网页/移动端 H5 的开发。需要掌握 HTML、CSS、JavaScript 以及至少一个主流框架（Vue / React）。' },
+                    { heading: '二、后端工程师', text: '负责服务器端逻辑与数据库设计。主要语言为 Java、Python、Go、Node.js。需要掌握网络、数据库、缓存、消息队列。' },
+                    { heading: '三、全栈工程师', text: '兼顾前后端，适合中小型团队或独立项目。对个人综合能力要求高，但也更有竞争力。' },
+                    { heading: '四、测试 / 运维 / 数据', text: '软件测试负责质量保证；运维负责部署与服务器管理；数据方向分为数据分析、数据开发、算法工程师。' },
+                    { heading: '五、如何选择方向', text: '没有绝对的好坏之分。建议先广泛接触，找到自己真正感兴趣的方向，然后深入钻研，建立差异化竞争优势。' }
+                ]
+            }
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id') || '1';
+        const data = articles[id] || articles['1'];
+
+        document.getElementById('article_title').textContent = data.title;
+        document.getElementById('article_date').textContent = data.date;
+        document.getElementById('article_image').src = data.image;
+        document.getElementById('article_breadcrumb').textContent = data.title;
+        document.title = data.title + ' - 计算机学习平台';
+
+        const catEl = document.getElementById('article_category');
+        catEl.textContent = data.category;
+        catEl.className = 'badge ' + data.categoryClass;
+
+        const body = document.getElementById('article_content');
+        let html = '';
+        data.content.forEach(function (section) {
+            html += '<h4>' + section.heading + '</h4>' +
+                    '<p class="text-muted">' + section.text + '</p>';
+        });
+        body.innerHTML = html;
+
+        // ========== 收藏按钮状态 ==========
+        function updateFavBtn() {
+            var btn = document.getElementById('fav_btn');
+            if (isFavorited(id)) {
+                btn.className = 'btn btn-sm btn-danger';
+                btn.innerHTML = '<i class="bi bi-heart-fill"></i> 已收藏';
+            } else {
+                btn.className = 'btn btn-sm btn-outline-danger';
+                btn.innerHTML = '<i class="bi bi-heart"></i> 收藏';
+            }
+        }
+
+        function handleFavClick(e) {
+            if (e) e.stopPropagation();
+            var data2 = articles[id] || articles['1'];
+            toggleFavorite(String(id), data2.title, data2.category, data2.date);
+            updateFavBtn();
+        }
+
+        updateFavBtn();
+    </script>
+</body>
+
+</html>

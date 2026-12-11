@@ -1,0 +1,274 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学习文章 - 计算机学习平台</title>
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.css">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="index.html">
+                <i class="bi bi-mortarboard-fill"></i>
+                计算机学习平台
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbar_toggle" aria-controls="navbar_toggle" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbar_toggle">
+                <ul class="navbar-nav me-2">
+                    <li class="nav-item"><a class="nav-link" href="index.html">
+                        <i class="bi bi-house-fill"></i> 首页
+                    </a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">
+                        <i class="bi bi-collection-fill"></i> 课程图库
+                    </a></li>
+                    <li class="nav-item"><a class="nav-link active" href="blog.html">
+                        <i class="bi bi-file-earmark-text-fill"></i> 学习文章
+                    </a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">
+                        <i class="bi bi-info-circle-fill"></i> 技术介绍
+                    </a></li>
+                    <li class="nav-item"><a class="nav-link" href="profile.html">
+                        <i class="bi bi-person-fill"></i> 个人中心
+                    </a></li>
+                </ul>
+                <div id="navbar_user" class="ms-auto"></div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="index.html">首页</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">学习文章</li>
+                    </ol>
+                </nav>
+                <h2 class="mb-2 text-primary">
+                    <i class="bi bi-journal-text"></i> 学习文章
+                </h2>
+                <p class="text-muted mb-4">精选技术文章，持续更新中</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mb-4">
+        <ul class="nav nav-tabs" id="articleTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="all-tab" data-bs-toggle="tab" data-bs-target="#all"
+                        type="button" role="tab" aria-selected="true">全部</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="frontend-tab" data-bs-toggle="tab" data-bs-target="#frontend"
+                        type="button" role="tab" aria-selected="false">前端开发</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="backend-tab" data-bs-toggle="tab" data-bs-target="#backend"
+                        type="button" role="tab" aria-selected="false">后端开发</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="career-tab" data-bs-toggle="tab" data-bs-target="#career"
+                        type="button" role="tab" aria-selected="false">职业成长</button>
+            </li>
+        </ul>
+    </div>
+
+    <div class="container mb-5">
+        <div class="row g-4" id="article_grid">
+
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3" data-category="frontend">
+                <div class="card h-100 shadow-sm" style="cursor:pointer;"
+                     onclick="window.location.href='article.html?id=1'">
+                    <div class="position-relative">
+                    <img src="img/article-web.jpg" class="card-img-top" alt="Web前端">
+                    <span id="fav_icon_1" class="position-absolute top-0 end-0 m-2"><i class="bi bi-heart text-white" style="font-size:1.2rem;text-shadow:0 1px 3px rgba(0,0,0,.5);"></i></span>
+                    </div>
+                    <div class="card-body">
+                        <span class="badge bg-primary">前端开发</span>
+                        <h5 class="card-title mt-2">Web 前端学习指南</h5>
+                        <p class="card-text text-muted small mb-2">
+                            <i class="bi bi-calendar3"></i> 2026-05-10
+                        </p>
+                        <p class="card-text text-muted">
+                            本指南带你从零开始了解 Web 前端三大基石——HTML、CSS、JavaScript，告诉你如何规划学习路径...
+                        </p>
+                    </div>
+                    <div class="card-footer bg-white border-top-0">
+                        <a href="article.html?id=1" class="text-primary text-decoration-none">
+                            阅读全文 <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3" data-category="frontend">
+                <div class="card h-100 shadow-sm" style="cursor:pointer;"
+                     onclick="window.location.href='article.html?id=2'">
+                    <div class="position-relative">
+                    <img src="img/article-js.jpg" class="card-img-top" alt="JavaScript">
+                    <span id="fav_icon_2" class="position-absolute top-0 end-0 m-2"><i class="bi bi-heart text-white" style="font-size:1.2rem;text-shadow:0 1px 3px rgba(0,0,0,.5);"></i></span>
+                    </div>
+                    <div class="card-body">
+                        <span class="badge bg-primary">前端开发</span>
+                        <h5 class="card-title mt-2">JavaScript 入门精讲</h5>
+                        <p class="card-text text-muted small mb-2">
+                            <i class="bi bi-calendar3"></i> 2026-05-15
+                        </p>
+                        <p class="card-text text-muted">
+                            从变量、数据类型到函数、对象、数组、DOM 操作，系统讲解 JavaScript 核心语法，配合实例...
+                        </p>
+                    </div>
+                    <div class="card-footer bg-white border-top-0">
+                        <a href="article.html?id=2" class="text-primary text-decoration-none">
+                            阅读全文 <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3" data-category="backend">
+                <div class="card h-100 shadow-sm" style="cursor:pointer;"
+                     onclick="window.location.href='article.html?id=3'">
+                    <div class="position-relative">
+                    <img src="img/article-python.jpg" class="card-img-top" alt="Python">
+                    <span id="fav_icon_3" class="position-absolute top-0 end-0 m-2"><i class="bi bi-heart text-white" style="font-size:1.2rem;text-shadow:0 1px 3px rgba(0,0,0,.5);"></i></span>
+                    </div>
+                    <div class="card-body">
+                        <span class="badge bg-success">后端开发</span>
+                        <h5 class="card-title mt-2">Python 基础语法总结</h5>
+                        <p class="card-text text-muted small mb-2">
+                            <i class="bi bi-calendar3"></i> 2026-05-20
+                        </p>
+                        <p class="card-text text-muted">
+                            Python 语法简洁、应用广泛。本文总结了 Python 的基础语法要点，帮助你快速上手这门语言...
+                        </p>
+                    </div>
+                    <div class="card-footer bg-white border-top-0">
+                        <a href="article.html?id=3" class="text-primary text-decoration-none">
+                            阅读全文 <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3" data-category="career">
+                <div class="card h-100 shadow-sm" style="cursor:pointer;"
+                     onclick="window.location.href='article.html?id=4'">
+                    <div class="position-relative">
+                    <img src="img/article-career.jpg" class="card-img-top" alt="职业成长">
+                    <span id="fav_icon_4" class="position-absolute top-0 end-0 m-2"><i class="bi bi-heart text-white" style="font-size:1.2rem;text-shadow:0 1px 3px rgba(0,0,0,.5);"></i></span>
+                    </div>
+                    <div class="card-body">
+                        <span class="badge bg-warning text-dark">职业成长</span>
+                        <h5 class="card-title mt-2">计算机专业就业方向</h5>
+                        <p class="card-text text-muted small mb-2">
+                            <i class="bi bi-calendar3"></i> 2026-05-25
+                        </p>
+                        <p class="card-text text-muted">
+                            前端、后端、全栈、测试、运维、数据分析、AI 算法……面对这么多方向，你该如何选择...
+                        </p>
+                    </div>
+                    <div class="card-footer bg-white border-top-0">
+                        <a href="article.html?id=4" class="text-primary text-decoration-none">
+                            阅读全文 <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    
+    <footer class="bg-white border-top mt-5">
+        <div class="container py-5">
+            <div class="row">
+                <div class="col-12 col-md-4 mb-4 mb-md-0">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-mortarboard-fill text-primary" style="font-size:2rem"></i>
+                        <div class="ms-2">
+                            <h5 class="fw-bold mb-0">计算机学习平台</h5>
+                            <small class="text-muted">专注技术学习</small>
+                        </div>
+                    </div>
+                    <p class="text-muted small">汇集前端、后端、数据库等核心课程，助力系统化编程学习。</p>
+                </div>
+                <div class="col-6 col-md-4 mb-4 mb-md-0">
+                    <h6 class="fw-bold text-primary mb-3">快速链接</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-muted text-decoration-none small"><i class="bi bi-house me-1"></i>首页</a></li>
+                        <li><a href="gallery.html" class="text-muted text-decoration-none small"><i class="bi bi-collection me-1"></i>课程图库</a></li>
+                        <li><a href="blog.html" class="text-muted text-decoration-none small"><i class="bi bi-file-earmark-text me-1"></i>学习文章</a></li>
+                        <li><a href="about.html" class="text-muted text-decoration-none small"><i class="bi bi-info-circle me-1"></i>技术介绍</a></li>
+                        <li><a href="profile.html" class="text-muted text-decoration-none small"><i class="bi bi-person me-1"></i>个人中心</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-4">
+                    <h6 class="fw-bold text-primary mb-3">技术栈</h6>
+                    <ul class="list-unstyled">
+                        <li class="text-muted small"><i class="bi bi-bootstrap text-primary me-2"></i>Bootstrap 5</li>
+                        <li class="text-muted small"><i class="bi bi-file-code text-info me-2"></i>原生 JavaScript</li>
+                        <li class="text-muted small"><i class="bi bi-database text-success me-2"></i>localStorage</li>
+                        <li class="text-muted small"><i class="bi bi-display text-warning me-2"></i>响应式设计</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="row mt-4 pt-4 border-top">
+                <div class="col-12 text-center text-muted small">
+                    <p class="mb-0"><i class="bi bi-copyright"></i> 2026 计算机学习平台</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="bootstrap/js/bootstrap.bundle.js"></script>
+    <script src="js/index.js"></script>
+    <script>
+        // ========== 收藏图标状态更新 ==========
+        [1, 2, 3, 4].forEach(function (id) {
+            var icon = document.getElementById('fav_icon_' + id);
+            if (!icon) return;
+            if (isFavorited(String(id))) {
+                icon.innerHTML = '<i class="bi bi-heart-fill text-danger" style="font-size:1.2rem;"></i>';
+            }
+        });
+
+        // ========== 文章分类 Tab 切换 ==========
+        document.querySelectorAll('#articleTabs .nav-link').forEach(function (link) {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                // 切换 active 状态
+                document.querySelectorAll('#articleTabs .nav-link').forEach(function (l) {
+                    l.classList.remove('active');
+                    l.setAttribute('aria-selected', 'false');
+                });
+                this.classList.add('active');
+                this.setAttribute('aria-selected', 'true');
+
+                // 筛选文章卡片
+                var target = this.getAttribute('data-bs-target').substring(1);
+                document.querySelectorAll('#article_grid > .col-12').forEach(function (card) {
+                    var cat = card.getAttribute('data-category');
+                    if (target === 'all' || cat === target) {
+                        card.style.display = '';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

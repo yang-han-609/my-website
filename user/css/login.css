@@ -1,0 +1,11 @@
+.hero-panel {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    transition: background .4s;
+}
+
+.hero-panel h2 {
+    color: #fff !important;
+}
